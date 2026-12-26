@@ -41,5 +41,5 @@ npm run dev
 
 ## 제출 링크
 
-- GitHub: 준비 중
+- GitHub: https://github.com/pjy0802-source/react-todo-spa
 - 배포 URL: 준비 중
