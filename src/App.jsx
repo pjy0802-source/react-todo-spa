@@ -5,6 +5,9 @@ function App() {
   const [title, setTitle] = useState('')
   const [todos, setTodos] = useState([])
   const [error, setError] = useState('')
+  const [editingId, setEditingId] = useState(null)
+  const [editTitle, setEditTitle] = useState('')
+  const [editError, setEditError] = useState('')
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -39,6 +42,38 @@ function App() {
     setTodos((previousTodos) =>
       previousTodos.filter((todo) => todo.id !== id)
     )
+  }
+  function handleEditStart(todo) {
+    setEditingId(todo.id)
+    setEditTitle(todo.title)
+    setEditError('')
+  }
+
+  function handleEditCancel() {
+    setEditingId(null)
+    setEditTitle('')
+    setEditError('')
+  }
+
+  function handleEditSave(event, id) {
+    event.preventDefault()
+
+    const trimmedTitle = editTitle.trim()
+
+    if (!trimmedTitle) {
+      setEditError('할 일을 입력해주세요.')
+      return
+    }
+
+    setTodos((previousTodos) =>
+      previousTodos.map((todo) =>
+        todo.id === id
+          ? { ...todo, title: trimmedTitle }
+          : todo
+      )
+    )
+
+    handleEditCancel()
   }
   return (
     <main className="app">
@@ -77,27 +112,57 @@ function App() {
         <ul>
           {todos.map((todo) => (
             <li key={todo.id}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={todo.completed}
-                  onChange={() => handleToggle(todo.id)}
-                />
+              {editingId === todo.id ? (
+                <form onSubmit={(event) => handleEditSave(event, todo.id)}>
+                  <label htmlFor={`edit-${todo.id}`}>할 일 수정</label>
 
-                <span
-                  style={{
-                    textDecoration: todo.completed ? 'line-through' : 'none',
-                  }}
-                >
-                  {todo.title}
-                </span>
-              </label>
-              <button
-                type="button"
-                onClick={() => handleDelete(todo.id)}
-              >
-                삭제
-              </button>
+                  <input
+                    id={`edit-${todo.id}`}
+                    type="text"
+                    value={editTitle}
+                    onChange={(event) => setEditTitle(event.target.value)}
+                    aria-invalid={Boolean(editError)}
+                    aria-describedby={editError ? 'edit-error' : undefined}
+                  />
+
+                  {editError && (
+                    <p id="edit-error" role="alert">
+                      {editError}
+                    </p>
+                  )}
+
+                  <button type="submit">저장</button>
+                  <button type="button" onClick={handleEditCancel}>
+                    취소
+                  </button>
+                </form>
+              ) : (
+                <>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={todo.completed}
+                      onChange={() => handleToggle(todo.id)}
+                    />
+
+                    <span
+                      style={{
+                        textDecoration: todo.completed ? 'line-through' : 'none',
+                      }}
+                    >
+                      {todo.title}
+                    </span>
+                  </label>
+
+                  <button type="button" onClick={() => handleEditStart(todo)}>
+                    수정
+                  </button>
+
+                  <button type="button" onClick={() => handleDelete(todo.id)}>
+                    삭제
+                  </button>
+                </>
+              )}
             </li>
           ))}
         </ul>
