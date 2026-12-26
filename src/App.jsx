@@ -26,7 +26,15 @@ function App() {
     setTitle('')
     setError('')
   }
-
+function handleToggle(id) {
+  setTodos((previousTodos) =>
+    previousTodos.map((todo) =>
+      todo.id === id
+        ? { ...todo, completed: !todo.completed }
+        : todo
+    )
+  )
+}
   return (
     <main className="app">
       <h1>나의 할 일 관리</h1>
@@ -63,7 +71,23 @@ function App() {
       ) : (
         <ul>
           {todos.map((todo) => (
-            <li key={todo.id}>{todo.title}</li>
+            <li key={todo.id}>
+  <label>
+    <input
+      type="checkbox"
+      checked={todo.completed}
+      onChange={() => handleToggle(todo.id)}
+    />
+
+    <span
+      style={{
+        textDecoration: todo.completed ? 'line-through' : 'none',
+      }}
+    >
+      {todo.title}
+    </span>
+  </label>
+</li>
           ))}
         </ul>
       )}
