@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import PageHeader from './components/PageHeader'
 
 function App() {
   const [title, setTitle] = useState('')
@@ -77,8 +78,10 @@ function App() {
   }
   return (
     <main className="app">
-      <h1>나의 할 일 관리</h1>
-      <p>오늘 해야 할 일을 하나씩 기록해보세요.</p>
+      <PageHeader
+        title="나의 할 일 관리"
+        description="오늘 해야 할 일을 하나씩 기록해보세요."
+      />
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="todo-title">할 일</label>

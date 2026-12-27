@@ -30,6 +30,7 @@ npm run dev
 - [x] 삭제 기능
 - [x] 수정 기능
 - [ ] 컴포넌트 분리
+- [x] PageHeader 분리: title, description props로 제목과 설명 표시
 - [ ] 라우팅
 - [ ] Supabase 또는 Firebase 원격 CRUD
 - [ ] 로딩·에러·빈 상태 처리
