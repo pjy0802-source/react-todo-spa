@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import PageHeader from './components/PageHeader'
+import Button from './components/Button'
 
 function App() {
   const [title, setTitle] = useState('')
@@ -102,7 +103,7 @@ function App() {
           </p>
         )}
 
-        <button type="submit">추가</button>
+        <Button type="submit">추가</Button>
       </form>
 
       <p>입력 미리보기: {title || '아직 입력하지 않았어요.'}</p>
@@ -134,10 +135,10 @@ function App() {
                     </p>
                   )}
 
-                  <button type="submit">저장</button>
-                  <button type="button" onClick={handleEditCancel}>
+                  <Button type="submit">저장</Button>
+                  <Button type="button" onClick={handleEditCancel}>
                     취소
-                  </button>
+                  </Button>
                 </form>
               ) : (
                 <>
@@ -157,13 +158,13 @@ function App() {
                     </span>
                   </label>
 
-                  <button type="button" onClick={() => handleEditStart(todo)}>
+                  <Button type="button" onClick={() => handleEditStart(todo)}>
                     수정
-                  </button>
+                  </Button>
 
-                  <button type="button" onClick={() => handleDelete(todo.id)}>
+                  <Button type="button" onClick={() => handleDelete(todo.id)}>
                     삭제
-                  </button>
+                  </Button>
                 </>
               )}
             </li>
