@@ -3,6 +3,7 @@ import './App.css'
 import PageHeader from './components/PageHeader'
 import Button from './components/Button'
 import EmptyState from './components/EmptyState'
+import ErrorState from './components/ErrorState'
 
 function App() {
   const [title, setTitle] = useState('')
@@ -99,9 +100,7 @@ function App() {
         />
 
         {error && (
-          <p id="title-error" role="alert">
-            {error}
-          </p>
+          <ErrorState id="title-error" message={error} />
         )}
 
         <Button type="submit">추가</Button>
@@ -131,9 +130,7 @@ function App() {
                   />
 
                   {editError && (
-                    <p id="edit-error" role="alert">
-                      {editError}
-                    </p>
+                    <ErrorState id="edit-error" message={editError} />
                   )}
 
                   <Button type="submit">저장</Button>
