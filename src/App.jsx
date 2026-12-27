@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import PageHeader from './components/PageHeader'
 import Button from './components/Button'
+import EmptyState from './components/EmptyState'
 
 function App() {
   const [title, setTitle] = useState('')
@@ -111,7 +112,7 @@ function App() {
       <h2>할 일 목록 ({todos.length}개)</h2>
 
       {todos.length === 0 ? (
-        <p>아직 할 일이 없어요. 첫 할 일을 추가해보세요.</p>
+        <EmptyState message="아직 할 일이 없어요. 첫 할 일을 추가해보세요." />
       ) : (
         <ul>
           {todos.map((todo) => (

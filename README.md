@@ -32,6 +32,7 @@ npm run dev
 - [ ] 컴포넌트 분리
 - [x] PageHeader 분리: title, description props로 제목과 설명 표시
 - [x] Button 분리: 추가·저장·취소·수정·삭제 버튼에 공통 적용
+- [x] EmptyState 분리: 할 일이 없을 때 공통 안내 표시
 - [ ] 라우팅
 - [ ] Supabase 또는 Firebase 원격 CRUD
 - [ ] 로딩·에러·빈 상태 처리
