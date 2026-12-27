@@ -1,175 +1,67 @@
+import TodoDetailPage from './pages/TodoDetailPage'
+import NotFoundPage from './pages/NotFoundPage'
+import TodoEditPage from './pages/TodoEditPage'
+import TodoNewPage from './pages/TodoNewPage'
 import { useState } from 'react'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+} from 'react-router-dom'
+
+import HomePage from './pages/HomePage'
+import TodoListPage from './pages/TodoListPage'
 import './App.css'
-import PageHeader from './components/PageHeader'
-import Button from './components/Button'
-import EmptyState from './components/EmptyState'
-import ErrorState from './components/ErrorState'
 
 function App() {
-  const [title, setTitle] = useState('')
   const [todos, setTodos] = useState([])
-  const [error, setError] = useState('')
-  const [editingId, setEditingId] = useState(null)
-  const [editTitle, setEditTitle] = useState('')
-  const [editError, setEditError] = useState('')
 
-  function handleSubmit(event) {
-    event.preventDefault()
-
-    const trimmedTitle = title.trim()
-
-    if (!trimmedTitle) {
-      setError('할 일을 입력해주세요.')
-      return
-    }
-
-    const newTodo = {
-      id: crypto.randomUUID(),
-      title: trimmedTitle,
-      completed: false,
-    }
-
-    setTodos((previousTodos) => [...previousTodos, newTodo])
-    setTitle('')
-    setError('')
-  }
-  function handleToggle(id) {
-    setTodos((previousTodos) =>
-      previousTodos.map((todo) =>
-        todo.id === id
-          ? { ...todo, completed: !todo.completed }
-          : todo
-      )
-    )
-  }
-  function handleDelete(id) {
-    setTodos((previousTodos) =>
-      previousTodos.filter((todo) => todo.id !== id)
-    )
-  }
-  function handleEditStart(todo) {
-    setEditingId(todo.id)
-    setEditTitle(todo.title)
-    setEditError('')
-  }
-
-  function handleEditCancel() {
-    setEditingId(null)
-    setEditTitle('')
-    setEditError('')
-  }
-
-  function handleEditSave(event, id) {
-    event.preventDefault()
-
-    const trimmedTitle = editTitle.trim()
-
-    if (!trimmedTitle) {
-      setEditError('할 일을 입력해주세요.')
-      return
-    }
-
-    setTodos((previousTodos) =>
-      previousTodos.map((todo) =>
-        todo.id === id
-          ? { ...todo, title: trimmedTitle }
-          : todo
-      )
-    )
-
-    handleEditCancel()
-  }
   return (
-    <main className="app">
-      <PageHeader
-        title="나의 할 일 관리"
-        description="오늘 해야 할 일을 하나씩 기록해보세요."
-      />
+    <BrowserRouter>
+      <header>
+        <nav aria-label="주요 메뉴">
+          <Link to="/">홈</Link>
+          {' | '}
+          <Link to="/todos">할 일 목록</Link>
+          {' | '}
+          <Link to="/todos/new">할 일 등록</Link>
+        </nav>
+      </header>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="todo-title">할 일</label>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
 
-        <input
-          id="todo-title"
-          type="text"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          placeholder="예: React 공부하기"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'title-error' : undefined}
+        <Route
+          path="/todos"
+          element={
+            <TodoListPage
+              todos={todos}
+              setTodos={setTodos}
+            />
+          }
+        />
+        <Route
+          path="/todos/new"
+          element={<TodoNewPage setTodos={setTodos} />}
         />
 
-        {error && (
-          <ErrorState id="title-error" message={error} />
-        )}
-
-        <Button type="submit">추가</Button>
-      </form>
-
-      <p>입력 미리보기: {title || '아직 입력하지 않았어요.'}</p>
-
-      <h2>할 일 목록 ({todos.length}개)</h2>
-
-      {todos.length === 0 ? (
-        <EmptyState message="아직 할 일이 없어요. 첫 할 일을 추가해보세요." />
-      ) : (
-        <ul>
-          {todos.map((todo) => (
-            <li key={todo.id}>
-              {editingId === todo.id ? (
-                <form onSubmit={(event) => handleEditSave(event, todo.id)}>
-                  <label htmlFor={`edit-${todo.id}`}>할 일 수정</label>
-
-                  <input
-                    id={`edit-${todo.id}`}
-                    type="text"
-                    value={editTitle}
-                    onChange={(event) => setEditTitle(event.target.value)}
-                    aria-invalid={Boolean(editError)}
-                    aria-describedby={editError ? 'edit-error' : undefined}
-                  />
-
-                  {editError && (
-                    <ErrorState id="edit-error" message={editError} />
-                  )}
-
-                  <Button type="submit">저장</Button>
-                  <Button type="button" onClick={handleEditCancel}>
-                    취소
-                  </Button>
-                </form>
-              ) : (
-                <>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={todo.completed}
-                      onChange={() => handleToggle(todo.id)}
-                    />
-
-                    <span
-                      style={{
-                        textDecoration: todo.completed ? 'line-through' : 'none',
-                      }}
-                    >
-                      {todo.title}
-                    </span>
-                  </label>
-
-                  <Button type="button" onClick={() => handleEditStart(todo)}>
-                    수정
-                  </Button>
-
-                  <Button type="button" onClick={() => handleDelete(todo.id)}>
-                    삭제
-                  </Button>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+        <Route
+          path="/todos/:id"
+          element={<TodoDetailPage todos={todos} />}
+        />
+        <Route
+          path="/todos/:id/edit"
+          element={
+            <TodoEditPage
+              todos={todos}
+              setTodos={setTodos}
+            />
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

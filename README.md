@@ -29,12 +29,12 @@ npm run dev
 - [x] 완료 체크 기능 동작 확인
 - [x] 삭제 기능
 - [x] 수정 기능
-- [ ] 컴포넌트 분리
+- [x] 컴포넌트 분리
 - [x] PageHeader 분리: title, description props로 제목과 설명 표시
 - [x] Button 분리: 추가·저장·취소·수정·삭제 버튼에 공통 적용
 - [x] EmptyState 분리: 할 일이 없을 때 공통 안내 표시
 - [x] ErrorState 분리: 추가·수정 폼의 에러 안내에 공통 적용
-- [ ] 라우팅
+- [x] 라우팅
 - [ ] Supabase 또는 Firebase 원격 CRUD
 - [ ] 로딩·에러·빈 상태 처리
 - [ ] 배포
@@ -48,3 +48,32 @@ npm run dev
 
 - GitHub: https://github.com/pjy0802-source/react-todo-spa
 - 배포 URL: 준비 중
+## 재사용 컴포넌트
+
+- PageHeader: 페이지 제목과 설명
+- Button: 공통 버튼
+- Input: 텍스트 입력칸
+- EmptyState: 빈 데이터 안내
+- ErrorState: 에러 안내
+- TodoForm: 할 일 추가 폼
+- TodoEditForm: 할 일 수정 폼
+- TodoItem: 할 일 항목과 동작 버튼
+
+## 페이지 라우트
+
+- / : 홈
+- /todos : 할 일 목록
+- /todos/new : 할 일 등록
+- /todos/:id : 할 일 상세
+- /todos/:id/edit : 할 일 수정
+- 그 외 주소 : Not Found 안내
+
+## 상태와 데이터 흐름
+
+할 일 목록은 App의 state에서 관리하고 페이지에 props로 전달합니다.
+입력값과 입력 에러는 해당 폼을 사용하는 페이지에서 관리합니다.
+사용자 이벤트가 상태를 변경하면 React가 변경된 화면을 렌더링합니다.
+
+현재는 메모리에 저장하므로 메뉴로 이동할 때 데이터가 유지되지만,
+브라우저를 새로고침하면 초기화됩니다.
+원격 데이터 저장과 비동기 요청 처리는 다음 단계에서 구현합니다.
