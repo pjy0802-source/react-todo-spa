@@ -2,7 +2,6 @@ import TodoDetailPage from './pages/TodoDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
 import TodoEditPage from './pages/TodoEditPage'
 import TodoNewPage from './pages/TodoNewPage'
-import { useState } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -13,9 +12,38 @@ import {
 import HomePage from './pages/HomePage'
 import TodoListPage from './pages/TodoListPage'
 import './App.css'
+import useTodos from './hooks/useTodos'
+import Loading from './components/Loading'
+import ErrorState from './components/ErrorState'
+import Button from './components/Button'
 
 function App() {
-  const [todos, setTodos] = useState([])
+  const {
+    todos,
+    loading,
+    error,
+    reload,
+    createTodo,
+    updateTodo,
+    deleteTodo,
+  } = useTodos()
+
+  if (loading) {
+    return (
+      <main className="app">
+        <Loading message="할 일을 불러오는 중이에요..." />
+      </main>
+    )
+  }
+
+  if (error) {
+    return (
+      <main className="app">
+        <ErrorState message={error} />
+        <Button onClick={reload}>다시 시도</Button>
+      </main>
+    )
+  }
 
   return (
     <BrowserRouter>
@@ -37,13 +65,15 @@ function App() {
           element={
             <TodoListPage
               todos={todos}
-              setTodos={setTodos}
+              createTodo={createTodo}
+              updateTodo={updateTodo}
+              deleteTodo={deleteTodo}
             />
           }
         />
         <Route
           path="/todos/new"
-          element={<TodoNewPage setTodos={setTodos} />}
+          element={<TodoNewPage createTodo={createTodo} />}
         />
 
         <Route
@@ -55,7 +85,7 @@ function App() {
           element={
             <TodoEditPage
               todos={todos}
-              setTodos={setTodos}
+              updateTodo={updateTodo}
             />
           }
         />

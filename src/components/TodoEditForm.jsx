@@ -9,6 +9,7 @@ function TodoEditForm({
   onChange,
   onSubmit,
   onCancel,
+  submitting = false,
 }) {
   return (
     <form onSubmit={onSubmit}>
@@ -26,9 +27,15 @@ function TodoEditForm({
         <ErrorState id="edit-error" message={error} />
       )}
 
-      <Button type="submit">저장</Button>
+      <Button type="submit" disabled={submitting}>
+        {submitting ? '저장 중...' : '저장'}
+      </Button>
 
-      <Button type="button" onClick={onCancel}>
+      <Button
+        type="button"
+        onClick={onCancel}
+        disabled={submitting}
+      >
         취소
       </Button>
     </form>

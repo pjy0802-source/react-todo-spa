@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader'
 import EmptyState from '../components/EmptyState'
 import TodoEditForm from '../components/TodoEditForm'
 
-function TodoEditPage({ todos, setTodos }) {
+function TodoEditPage({ todos, updateTodo }) {
   const { id } = useParams()
   const todo = todos.find((item) => item.id === id)
 
@@ -21,18 +21,23 @@ function TodoEditPage({ todos, setTodos }) {
     <TodoEditContent
       key={todo.id}
       todo={todo}
-      setTodos={setTodos}
+      updateTodo={updateTodo}
     />
   )
 }
 
-function TodoEditContent({ todo, setTodos }) {
+function TodoEditContent({ todo, updateTodo }) {
   const [editTitle, setEditTitle] = useState(todo.title)
   const [editError, setEditError] = useState('')
+  const [saving, setSaving] = useState(false)
   const navigate = useNavigate()
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+
+    if (saving) {
+      return
+    }
 
     const trimmedTitle = editTitle.trim()
 
@@ -41,15 +46,20 @@ function TodoEditContent({ todo, setTodos }) {
       return
     }
 
-    setTodos((previousTodos) =>
-      previousTodos.map((item) =>
-        item.id === todo.id
-          ? { ...item, title: trimmedTitle }
-          : item
-      )
-    )
+    setSaving(true)
+    setEditError('')
 
-    navigate(`/todos/${todo.id}`)
+    try {
+      await updateTodo(todo.id, {
+        title: trimmedTitle,
+      })
+
+      navigate(`/todos/${todo.id}`)
+    } catch {
+      setEditError('수정하지 못했어요. 잠시 후 다시 시도해주세요.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -66,6 +76,7 @@ function TodoEditContent({ todo, setTodos }) {
         onChange={(event) => setEditTitle(event.target.value)}
         onSubmit={handleSubmit}
         onCancel={() => navigate(`/todos/${todo.id}`)}
+        submitting={saving}
       />
     </main>
   )
