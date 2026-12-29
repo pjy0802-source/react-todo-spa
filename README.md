@@ -37,7 +37,7 @@ npm run dev
 - [x] 라우팅
 - [x] Supabase 또는 Firebase 원격 CRUD
 - [x] 로딩·에러·빈 상태 처리
-- [ ] 배포
+- [x] 배포
 - [x] useTodos 커스텀 훅으로 데이터 조회·갱신 분리
 - [x] 목록·등록 페이지에서 원격 등록
 - [x] 목록·수정 페이지에서 제목 원격 수정
@@ -59,7 +59,7 @@ useTodos 훅이 조회·등록·수정·삭제를 담당하고,
 ## 제출 링크
 
 - GitHub: https://github.com/pjy0802-source/react-todo-spa
-- 배포 URL: 준비 중
+- 배포 URL: https://react-todo-spa.vercel.app/
 ## 재사용 컴포넌트
 
 - PageHeader: 페이지 제목과 설명
